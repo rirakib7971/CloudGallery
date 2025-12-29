@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-container d-flex flex-column justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="auth-card text-center">
+        <div class="mb-4">
+            <div class="d-inline-block p-3 rounded-circle mb-3" style="background: rgba(99, 102, 241, 0.1);">
+                <i class="fas fa-user-plus fa-2x text-primary"></i>
+            </div>
+            <h2 class="fw-bold text-dark">Join CloudGallery</h2>
+            <p class="text-muted small">Select your role and start your journey.</p>
+        </div>
+        
+        <form method="POST">
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted ms-1">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="yourname" required>
+            </div>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted ms-1">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <div class="mb-4 text-start">
+                <label class="form-label small fw-bold text-muted ms-1">Account Role</label>
+                <select name="role" class="form-select form-control" required>
+                    <option value="consumer" selected>Consumer (Viewer)</option>
+                    <option value="creator">Creator (Media Uploader)</option>
+                </select>
+                <div class="form-text text-muted" style="font-size: 10px; margin-top: 8px;">
+                    <i class="fas fa-info-circle me-1"></i> Creators can publish media to the global feed.
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm">Create Account</button>
+        </form>
+    </div>
+    
+    <div class="auth-card mt-3 py-3 shadow-none" style="background: transparent; border: none; padding: 20px 0;">
+        <p class="small text-dark mb-0">
+            Already a member? 
+            <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Log in here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

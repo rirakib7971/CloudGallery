@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="auth-card text-center">
+        <div class="mb-4">
+            <div class="d-inline-block p-3 rounded-circle mb-3" style="background: rgba(99, 102, 241, 0.1);">
+                <i class="fas fa-cloud-upload-alt fa-2x text-primary"></i>
+            </div>
+            <h2 class="fw-bold text-dark">Welcome Back</h2>
+            <p class="text-muted small">Manage your cloud gallery with elegance.</p>
+        </div>
+        
+        <form method="POST">
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted ms-1">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="yourname" required>
+            </div>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label small fw-bold text-muted ms-1">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <div class="mb-4 text-start">
+                <label class="form-label small fw-bold text-muted ms-1">Access Type</label>
+                <select name="role" class="form-select form-control" required>
+                    <option value="consumer">Consumer Account</option>
+                    <option value="creator">Creator Account</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm">Sign In to CloudGallery</button>
+        </form>
+
+        <p class="mt-4 small text-muted">
+            Don't have an account? <a href="{{ url_for('register') }}" class="text-primary fw-bold text-decoration-none">Create one now</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

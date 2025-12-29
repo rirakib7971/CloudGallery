@@ -1,0 +1,11 @@
+flask
+flask-sqlalchemy
+flask-login
+werkzeug
+azure-storage-blob
+psycopg2-binary
+textblob
+nltk
+Pillow
+python-dotenv
+gunicorn
