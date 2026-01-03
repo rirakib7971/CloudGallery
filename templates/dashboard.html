@@ -1,93 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-10 col-lg-7">
-        <div class="text-center mb-5">
-            <h2 class="fw-bold text-dark animate-fade-in">Creator Studio</h2>
-            <p class="text-muted">Publish your high-quality media to the CloudGallery.</p>
-        </div>
+    <div class="col-md-8 col-lg-5">
+        <div class="card border p-4 text-center">
+            <h5 class="fw-bold mb-4">Create New Post</h5>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-4 p-5 border border-2 border-dashed rounded bg-light">
+                    <i class="far fa-images fs-1 text-muted mb-3"></i>
+                    <input type="file" name="photo" class="form-control form-control-sm" required>
+                </div>
+                
+                <input type="text" name="title" class="form-control mb-2" placeholder="Title" required>
+                <textarea name="caption" class="form-control mb-3" placeholder="Write a caption..."></textarea>
+                
+                <div class="row g-2 mb-3">
+                    <div class="col"><input type="text" name="location" class="form-control" placeholder="Location"></div>
+                    <div class="col"><input type="text" name="people" class="form-control" placeholder="Tag People"></div>
+                </div>
 
-        <div class="auth-card p-0 overflow-hidden border-0 shadow-lg">
-            <div class="bg-primary p-2 text-center">
-                <small class="text-white fw-bold text-uppercase" style="letter-spacing: 2px; font-size: 10px;">New Publication</small>
-            </div>
-
-            <div class="p-4 p-md-5">
-                <form method="POST" enctype="multipart/form-data">
-                    
-                    <div class="upload-zone mb-4 p-5 text-center rounded-4 position-relative transition" 
-                         style="background: rgba(99, 102, 241, 0.03); border: 2px dashed rgba(99, 102, 241, 0.2); cursor: pointer;"
-                         onmouseover="this.style.background='rgba(99, 102, 241, 0.08)'"
-                         onmouseout="this.style.background='rgba(99, 102, 241, 0.03)'">
-                        
-                        <div class="py-3">
-                            <div class="d-inline-block p-3 rounded-circle mb-3 shadow-sm bg-white">
-                                <i class="fas fa-images fa-2x text-primary"></i>
-                            </div>
-                            <h5 class="fw-bold mb-1">Select Media</h5>
-                            <p class="text-muted small mb-4">High-resolution JPEG or PNG supported</p>
-                            
-                            <input type="file" name="photo" class="form-control" id="fileInput" required accept="image/*" 
-                                   style="opacity: 0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer;">
-                            
-                            <button type="button" class="btn btn-outline-primary btn-sm px-4 rounded-pill fw-bold">Browse Files</button>
-                        </div>
-                    </div>
-                    
-                    <div class="row g-4">
-                        <div class="col-12">
-                            <label class="form-label small fw-bold text-muted ms-1 text-uppercase">Project Title</label>
-                            <input type="text" name="title" class="form-control" placeholder="e.g., Cinematic Landscape" required>
-                        </div>
-
-                        <div class="col-12">
-                            <label class="form-label small fw-bold text-muted ms-1 text-uppercase">Description / Caption</label>
-                            <textarea name="caption" class="form-control" rows="3" placeholder="Tell the story behind this shot..."></textarea>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-muted ms-1 text-uppercase">Capture Location</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-transparent border-end-0 border-soft"><i class="fas fa-map-marker-alt text-primary small"></i></span>
-                                <input type="text" name="location" class="form-control border-start-0" placeholder="City, Country">
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-muted ms-1 text-uppercase">Featured Talent</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-transparent border-end-0 border-soft"><i class="fas fa-users text-primary small"></i></span>
-                                <input type="text" name="people" class="form-control border-start-0" placeholder="Names of people">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-5">
-                        <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm d-flex align-items-center justify-content-center">
-                            <i class="fas fa-paper-plane me-2"></i>
-                            Publish to Gallery
-                        </button>
-                        <p class="text-center mt-3 text-muted" style="font-size: 11px;">
-                            By publishing, you confirm this is your original work.
-                        </p>
-                    </div>
-                </form>
-            </div>
+                <button type="submit" class="btn btn-primary w-100 fw-bold">Share to Feed</button>
+            </form>
         </div>
     </div>
 </div>
-
-<script>
-    // Simple File Name Preview
-    document.getElementById('fileInput').addEventListener('change', function(e) {
-        let fileName = e.target.files[0].name;
-        if (fileName) {
-            let container = this.closest('.upload-zone');
-            container.querySelector('h5').innerText = "File Selected";
-            container.querySelector('p').innerHTML = `<span class="badge bg-primary px-3 py-2 rounded-pill">${fileName}</span>`;
-            container.style.border = "2px solid #6366f1";
-            container.style.background = "rgba(99, 102, 241, 0.05)";
-        }
-    });
-</script>
 {% endblock %}

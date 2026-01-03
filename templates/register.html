@@ -1,46 +1,42 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="auth-container d-flex flex-column justify-content-center align-items-center" style="min-height: 80vh;">
-    <div class="auth-card text-center">
-        <div class="mb-4">
-            <div class="d-inline-block p-3 rounded-circle mb-3" style="background: rgba(99, 102, 241, 0.1);">
-                <i class="fas fa-user-plus fa-2x text-primary"></i>
-            </div>
-            <h2 class="fw-bold text-dark">Join CloudGallery</h2>
-            <p class="text-muted small">Select your role and start your journey.</p>
-        </div>
+<div class="auth-container d-flex flex-column align-items-center">
+    <div class="auth-card p-5 text-center" style="width: 350px; background: white; border: 1px solid #dbdbdb;">
+        <h1 style="font-family: 'Grand Hotel', cursive; font-size: 3.5rem; margin-bottom: 10px;">CloudGallery</h1>
+        <p class="text-muted fw-bold mb-4 small">Sign up to explore the CloudGallery.</p>
         
         <form method="POST">
-            <div class="mb-3 text-start">
-                <label class="form-label small fw-bold text-muted ms-1">Username</label>
-                <input type="text" name="username" class="form-control" placeholder="yourname" required>
+            <div class="mb-2">
+                <input type="text" name="username" class="form-control bg-light border" placeholder="Username" required>
             </div>
             
+            <div class="mb-2">
+                <input type="password" name="password" class="form-control bg-light border" placeholder="Password" required>
+            </div>
+
             <div class="mb-3 text-start">
-                <label class="form-label small fw-bold text-muted ms-1">Password</label>
-                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
-            </div>
-
-            <div class="mb-4 text-start">
-                <label class="form-label small fw-bold text-muted ms-1">Account Role</label>
-                <select name="role" class="form-select form-control" required>
-                    <option value="consumer" selected>Consumer (Viewer)</option>
-                    <option value="creator">Creator (Media Uploader)</option>
+                <label class="form-label text-muted fw-bold" style="font-size: 11px;">Account Type:</label>
+                <select name="role" class="form-select form-select-sm bg-light text-muted" style="font-size: 0.85rem;" required>
+                    <option value="consumer">Consumer (Viewer)</option>
+                    <option value="creator" selected>Creator (Uploader)</option>
                 </select>
-                <div class="form-text text-muted" style="font-size: 10px; margin-top: 8px;">
-                    <i class="fas fa-info-circle me-1"></i> Creators can publish media to the global feed.
-                </div>
+                <div class="form-text mt-1" style="font-size: 10px;">Creators can upload photos to Azure Cloud.</div>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm">Create Account</button>
+            <button type="submit" class="btn btn-primary w-100 fw-bold py-1 shadow-none">Sign Up</button>
         </form>
+
+        <div class="d-flex align-items-center my-4">
+            <div class="border-bottom flex-grow-1"></div>
+            <span class="mx-3 text-muted fw-bold small">OR</span>
+            <div class="border-bottom flex-grow-1"></div>
+        </div>
+        
+        <p class="small text-muted" style="font-size: 11px;">Join our community to discover, like, and comment on curated content.</p>
     </div>
     
-    <div class="auth-card mt-3 py-3 shadow-none" style="background: transparent; border: none; padding: 20px 0;">
-        <p class="small text-dark mb-0">
-            Already a member? 
-            <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Log in here</a>
-        </p>
+    <div class="auth-card mt-3 py-3 text-center" style="width: 350px; background: white; border: 1px solid #dbdbdb;">
+        <p class="text-sm mb-0">Have an account? <a href="{{ url_for('login') }}" class="fw-bold text-primary text-decoration-none">Log in</a></p>
     </div>
 </div>
 {% endblock %}

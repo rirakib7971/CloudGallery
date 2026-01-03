@@ -1,73 +1,53 @@
 {% extends "base.html" %}
-
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-9 col-lg-6">
-        
-        <div class="text-center mb-4">
-            <h2 class="fw-bold text-dark animate-fade-in">Account Settings</h2>
-            <p class="text-muted">Personalize your profile and gallery identity.</p>
-        </div>
-
-        <div class="auth-card p-4 p-md-5 border-0 shadow-lg">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm p-4 bg-white">
+            <h5 class="fw-bold mb-4">Edit Profile</h5>
+            
             <form method="POST" enctype="multipart/form-data">
                 
-                <div class="d-flex align-items-center gap-4 p-4 mb-4 rounded-4" style="background: rgba(99, 102, 241, 0.03); border: 1px solid rgba(99, 102, 241, 0.1);">
-                    <div class="flex-shrink-0">
-                        <div class="rounded-circle p-1 shadow-sm" style="background: var(--primary-glow); width: 85px; height: 85px;">
-                            <div class="rounded-circle overflow-hidden bg-white w-100 h-100 border border-2 border-white">
-                                {% if current_user.avatar %}
-                                    <img src="{{ url_for('static', filename='uploads/' + current_user.avatar) }}" class="w-100 h-100 object-fit-cover">
-                                {% else %}
-                                    <div class="d-flex align-items-center justify-content-center h-100 bg-light">
-                                        <i class="fas fa-user text-muted opacity-50"></i>
-                                    </div>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex-grow-1">
-                        <h6 class="fw-bold text-dark mb-1">Profile Picture</h6>
-                        <label class="text-primary fw-bold small cursor-pointer mb-2 d-block" for="avatarUpload">
-                            <i class="fas fa-camera-retro me-1"></i> Update New Photo
-                        </label>
-                        <input type="file" name="avatar" id="avatarUpload" class="form-control form-control-sm border-soft" style="font-size: 11px;">
-                        
+                <div class="d-flex align-items-center gap-3 mb-4 p-3 bg-light rounded border">
+                    <div style="width: 50px; height: 50px; overflow: hidden;" class="rounded-circle border">
                         {% if current_user.avatar %}
-                            <div class="mt-2">
-                                <a href="{{ url_for('remove_avatar') }}" class="text-danger fw-bold small text-decoration-none" style="font-size: 11px;">
-                                    <i class="fas fa-trash-alt me-1"></i> Remove Photo
-                                </a>
+                            <img src="{{ current_user.avatar if current_user.avatar.startswith('http') else url_for('static', filename='uploads/' + current_user.avatar) }}" 
+                                 class="w-100 h-100 object-fit-cover">
+                        {% else %}
+                            <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-secondary text-white">
+                                <i class="fas fa-user"></i>
                             </div>
                         {% endif %}
+                    </div>
+                    
+                    <div>
+                        <h6 class="mb-0 fw-bold">{{ current_user.username }}</h6>
+                        <label for="avatar" class="text-primary small fw-bold cursor-pointer" style="text-decoration: underline;">
+                            Change Profile Photo
+                        </label>
+                        <input type="file" name="avatar" id="avatar" class="d-none" onchange="this.form.submit()">
                     </div>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label small fw-bold text-muted ms-1 text-uppercase" style="letter-spacing: 1px;">Username</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-light border-end-0 border-soft text-muted"><i class="fas fa-at small"></i></span>
-                        <input type="text" class="form-control border-start-0 bg-light opacity-75" value="{{ current_user.username }}" disabled>
-                    </div>
-                    <div class="form-text text-muted" style="font-size: 10px;">Unique identifier cannot be changed for security.</div>
+                    <label class="form-label small fw-bold text-muted text-uppercase">Bio</label>
+                    <textarea name="bio" class="form-control border shadow-none" rows="3" placeholder="Tell us about your photography style...">{{ current_user.bio or '' }}</textarea>
                 </div>
 
-                <div class="mb-4">
-                    <label class="form-label small fw-bold text-muted ms-1 text-uppercase" style="letter-spacing: 1px;">Personal Bio</label>
-                    <textarea name="bio" class="form-control" rows="4" placeholder="Tell your audience about your creative journey...">{{ current_user.bio or '' }}</textarea>
-                    <div class="form-text text-muted" style="font-size: 10px;">Brief description displayed on your public gallery profile.</div>
-                </div>
-
-                <div class="d-flex gap-3 pt-3">
-                    <button type="submit" class="btn btn-primary flex-grow-1 py-3 shadow-sm d-flex align-items-center justify-content-center">
-                        <i class="fas fa-check-circle me-2"></i> Save Changes
-                    </button>
-                    <a href="{{ url_for('profile', username=current_user.username) }}" class="btn btn-light border border-soft px-4 d-flex align-items-center rounded-4 fw-bold text-muted">
-                        Cancel
-                    </a>
+                <div class="d-flex justify-content-between align-items-center">
+                    <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold rounded-pill">Save Changes</button>
+                    <a href="{{ url_for('profile', username=current_user.username) }}" class="text-muted small text-decoration-none">Cancel</a>
                 </div>
             </form>
+        </div>
+        
+        <div class="card border-0 shadow-sm p-3 mt-3 bg-white">
+            <p class="mb-0 small text-muted">
+                <i class="fas fa-info-circle me-1"></i> 
+                Registered as a <strong>{{ current_user.role.title() }}</strong>. 
+                {% if current_user.role == 'creator' %}
+                    You have cloud upload privileges.
+                {% endif %}
+            </p>
         </div>
     </div>
 </div>
